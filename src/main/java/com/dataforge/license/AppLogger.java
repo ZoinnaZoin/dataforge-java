@@ -1,4 +1,4 @@
-package com.dataforge.utils;
+package com.dataforge.license;
 
 import com.dataforge.license.AppConfig;
 
