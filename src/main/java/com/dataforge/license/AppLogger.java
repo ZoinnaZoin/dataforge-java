@@ -1,6 +1,6 @@
-package com.dataforge.utils; // À adapter selon la structure exacte de vos packages
+package com.dataforge.utils;
 
-import com.dataforge.license.AppConfig; // Import de votre AppConfig
+import com.dataforge.license.AppConfig;
 
 public class AppLogger {
 
@@ -18,7 +18,6 @@ public class AppLogger {
         return instance;
     }
 
-    // Méthode pour les messages de débogage (les détails techniques)
     public void debug(String message) {
         if (isLevelEnabled("DEBUG")) {
             System.out.println("[DEBUG] " + message);
