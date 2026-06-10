@@ -1,30 +1,40 @@
 package com.dataforge.shared;
 
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Result - Objet de retour unifie pour tous les traitements
+ * Contient les donnees traitees et un message de statut
+ */
 public class Result {
 
-    private String homeTeam;
-    private String awayTeam;
-    private int homeScore;
-    private int awayScore;
+    private boolean success;
+    private String message;
+    private List<MatchData> matchRows;
+    private List<EditionData> editionRows;
+    private List<TopScorerData> scorerRows;
 
-    public Result() {}
-
-    public Result(String homeTeam, String awayTeam, int homeScore, int awayScore) {
-        this.homeTeam = homeTeam;
-        this.awayTeam = awayTeam;
-        this.homeScore = homeScore;
-        this.awayScore = awayScore;
+    public Result() {
+        this.matchRows   = new ArrayList<>();
+        this.editionRows = new ArrayList<>();
+        this.scorerRows  = new ArrayList<>();
     }
 
-    public String getHomeTeam() { return homeTeam; }
-    public void setHomeTeam(String homeTeam) { this.homeTeam = homeTeam; }
+    public boolean isSuccess()                          { return success; }
+    public String getMessage()                          { return message; }
+    public List<MatchData> getMatchRows()               { return matchRows; }
+    public List<EditionData> getEditionRows()           { return editionRows; }
+    public List<TopScorerData> getScorerRows()          { return scorerRows; }
 
-    public String getAwayTeam() { return awayTeam; }
-    public void setAwayTeam(String awayTeam) { this.awayTeam = awayTeam; }
+    public void setSuccess(boolean success)             { this.success = success; }
+    public void setMessage(String message)              { this.message = message; }
+    public void setMatchRows(List<MatchData> matchRows) { this.matchRows = matchRows; }
+    public void setEditionRows(List<EditionData> rows)  { this.editionRows = rows; }
+    public void setScorerRows(List<TopScorerData> rows) { this.scorerRows = rows; }
 
-    public int getHomeScore() { return homeScore; }
-    public void setHomeScore(int homeScore) { this.homeScore = homeScore; }
-
-    public int getAwayScore() { return awayScore; }
-    public void setAwayScore(int awayScore) { this.awayScore = awayScore; }
+    @Override
+    public String toString() {
+        return "[" + (success ? "OK" : "ERREUR") + "] " + message;
+    }
 }
