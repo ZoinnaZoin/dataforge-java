@@ -70,4 +70,9 @@ public class LicenseService implements ILicenseService {
     public License getLicense(String key) {
         return repository.findByKey(key);
     }
+
+    @Override
+    public License getLicenseByTenantId(String tenantId) {
+        return repository.findByTenantId(tenantId);
+    }
 }

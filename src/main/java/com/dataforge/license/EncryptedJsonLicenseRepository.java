@@ -22,14 +22,11 @@ public class EncryptedJsonLicenseRepository implements ILicenseRepository {
 
     public EncryptedJsonLicenseRepository(String filePath) {
         this.filePath = filePath;
-        this.gson     = new GsonBuilder()
+        this.gson = new GsonBuilder()
                 .registerTypeAdapter(LocalDate.class,
-                        (JsonDeserializer<LocalDate>) (json, t, ctx) ->
-                                LocalDate.parse(json.getAsString()))
+                        (JsonDeserializer<LocalDate>) (json, t, ctx) -> LocalDate.parse(json.getAsString()))
                 .registerTypeAdapter(LocalDate.class,
-                        (JsonSerializer<LocalDate>) (src, t, ctx) ->
-                                new JsonPrimitive(src.toString()))
-                .registerTypeAdapter(License.class, new LicenseAdapter())
+                        (JsonSerializer<LocalDate>) (src, t, ctx) -> new JsonPrimitive(src.toString()))
                 .create();
         initFile();
     }
@@ -38,79 +35,119 @@ public class EncryptedJsonLicenseRepository implements ILicenseRepository {
         File file = new File(filePath);
         if (!file.exists()) {
             file.getParentFile().mkdirs();
-            saveAll(new ArrayList<>());
+            saveAllWrapped(new ArrayList<>());
         }
     }
 
     @Override
     public void save(License license) {
-        List<License> licenses = loadAll();
-        licenses.removeIf(l -> l.getKey().equals(license.getKey()));
-        licenses.add(license);
-        saveAll(licenses);
+        List<LicenseWrapper> wrappers = loadAllWrapped();
+        wrappers.removeIf(w -> w.key.equals(license.getKey()));
+        wrappers.add(new LicenseWrapper(license));
+        saveAllWrapped(wrappers);
     }
 
     @Override
     public License findByKey(String key) {
-        return loadAll().stream()
-                .filter(l -> l.getKey().equals(key))
+        return loadAllWrapped().stream()
+                .filter(w -> w.key.equals(key))
+                .map(LicenseWrapper::toLicense)
+                .findFirst()
+                .orElse(null);
+    }
+
+    @Override
+    public License findByTenantId(String tenantId) {
+        return loadAllWrapped().stream()
+                .filter(w -> tenantId.equals(w.tenantId))
+                .map(LicenseWrapper::toLicense)
                 .findFirst()
                 .orElse(null);
     }
 
     @Override
     public void delete(String key) {
-        List<License> licenses = loadAll();
-        licenses.removeIf(l -> l.getKey().equals(key));
-        saveAll(licenses);
+        List<LicenseWrapper> wrappers = loadAllWrapped();
+        wrappers.removeIf(w -> w.key.equals(key));
+        saveAllWrapped(wrappers);
     }
 
-    private List<License> loadAll() {
+    private List<LicenseWrapper> loadAllWrapped() {
         try {
-            String encoded = new String(Files.readAllBytes(Paths.get(filePath)));
+            File f = new File(filePath);
+            if (!f.exists() || f.length() == 0) return new ArrayList<>();
+            String encoded = new String(Files.readAllBytes(Paths.get(filePath))).trim();
             if (encoded.isEmpty()) return new ArrayList<>();
-            String json = new String(Base64.getDecoder().decode(encoded.trim()));
-            Type listType = new TypeToken<List<License>>(){}.getType();
-            List<License> licenses = gson.fromJson(json, listType);
-            return licenses != null ? licenses : new ArrayList<>();
+            String json = new String(Base64.getDecoder().decode(encoded));
+            Type listType = new TypeToken<List<LicenseWrapper>>(){}.getType();
+            List<LicenseWrapper> list = gson.fromJson(json, listType);
+            return list != null ? list : new ArrayList<>();
         } catch (Exception e) {
+            System.err.println("[LicenseRepo] loadAll error: " + e.getMessage());
             return new ArrayList<>();
         }
     }
 
-    private void saveAll(List<License> licenses) {
+    private void saveAllWrapped(List<LicenseWrapper> wrappers) {
         try (FileWriter writer = new FileWriter(filePath)) {
-            String json    = gson.toJson(licenses);
+            String json    = gson.toJson(wrappers);
             String encoded = Base64.getEncoder().encodeToString(json.getBytes());
             writer.write(encoded);
         } catch (IOException e) {
-            System.err.println("[LicenseRepository] Erreur ecriture : " + e.getMessage());
+            System.err.println("[LicenseRepo] save error: " + e.getMessage());
         }
     }
 
-    // Adaptateur pour serialiser/deserialiser les sous-classes de License
-    private static class LicenseAdapter implements JsonDeserializer<License>, JsonSerializer<License> {
+    // Classe interne pour wrapper la licence avec son type
+    private static class LicenseWrapper {
+        String type;
+        String key;
+        String tenantId;
+        String expiresAt;
+        int usageCount;
+        String status;
+        // Champs specifiques Trial
+        int maxUsage;
+        String lastResetDate;
 
-        @Override
-        public License deserialize(JsonElement json, Type t, JsonDeserializationContext ctx) throws JsonParseException {
-            JsonObject obj  = json.getAsJsonObject();
-            String type     = obj.get("type").getAsString();
-            return switch (type) {
-                case "TRIAL"    -> ctx.deserialize(json, TrialLicense.class);
-                case "STANDARD" -> ctx.deserialize(json, StandardLicense.class);
-                case "PREMIUM"  -> ctx.deserialize(json, PremiumLicense.class);
-                default         -> throw new JsonParseException("Type de licence inconnu : " + type);
-            };
+        LicenseWrapper() {}
+
+        LicenseWrapper(License license) {
+            this.key        = license.getKey();
+            this.tenantId   = license.getTenantId();
+            this.expiresAt  = license.getExpiresAt() != null ? license.getExpiresAt().toString() : null;
+            this.usageCount = license.getUsageCount();
+            this.status     = license.getStatus();
+
+            if (license instanceof TrialLicense trial) {
+                this.type          = "TRIAL";
+                this.maxUsage      = trial.getMaxUsage();
+                this.lastResetDate = trial.getLastResetDate() != null ? trial.getLastResetDate().toString() : null;
+            } else if (license instanceof StandardLicense) {
+                this.type = "STANDARD";
+            } else if (license instanceof PremiumLicense) {
+                this.type = "PREMIUM";
+            }
         }
 
-        @Override
-        public JsonElement serialize(License src, Type t, JsonSerializationContext ctx) {
-            JsonObject obj = ctx.serialize(src).getAsJsonObject();
-            String type = src instanceof TrialLicense ? "TRIAL"
-                    : src instanceof StandardLicense ? "STANDARD"
-                    : "PREMIUM";
-            obj.addProperty("type", type);
-            return obj;
+        License toLicense() {
+            License license;
+            if ("TRIAL".equals(type)) {
+                TrialLicense trial = new TrialLicense();
+                trial.setMaxUsage(maxUsage);
+                if (lastResetDate != null) trial.setLastResetDate(LocalDate.parse(lastResetDate));
+                license = trial;
+            } else if ("STANDARD".equals(type)) {
+                license = new StandardLicense();
+            } else {
+                license = new PremiumLicense();
+            }
+            license.setKey(key);
+            license.setTenantId(tenantId);
+            if (expiresAt != null) license.setExpiresAt(LocalDate.parse(expiresAt));
+            license.setUsageCount(usageCount);
+            license.setStatus(status != null ? status : "ACTIVE");
+            return license;
         }
     }
 }

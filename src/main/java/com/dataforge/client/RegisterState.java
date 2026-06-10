@@ -15,33 +15,31 @@ public class RegisterState implements IAppState {
 
     @Override
     public void displayMenu() {
-        System.out.println("\n── Inscription ──");
-        System.out.print("Login    : ");
+        if (step == 0) {
+            System.out.println("\n── Inscription ──");
+            System.out.print("Login    : ");
+        }
     }
 
     @Override
     public void handle(CLIApp app, String input) {
         switch (step) {
             case 0 -> {
-                // Saisie du login
                 this.login = input.trim();
                 System.out.print("Password : ");
                 step++;
             }
             case 1 -> {
-                // Saisie du mot de passe
                 this.password = input.trim();
                 System.out.print("Confirmer le mot de passe : ");
                 step++;
             }
             case 2 -> {
-                // Confirmation du mot de passe
                 if (!input.trim().equals(password)) {
                     System.out.println("[ERREUR] Les mots de passe ne correspondent pas.");
                     app.setState(new LoggedOutState());
                     return;
                 }
-                // Choix du plan
                 System.out.println("\nChoisissez votre plan :");
                 System.out.println("1. Trial   (gratuit - 10 traitements/jour)");
                 System.out.println("2. Standard");
@@ -50,7 +48,6 @@ public class RegisterState implements IAppState {
                 step++;
             }
             case 3 -> {
-                // Choix du plan
                 String licenseType = switch (input.trim()) {
                     case "1" -> "TRIAL";
                     case "2" -> "STANDARD";
@@ -64,7 +61,6 @@ public class RegisterState implements IAppState {
                     return;
                 }
 
-                // Cree le compte
                 IAuthService authService = app.getAuthService();
                 User user = authService.register(login, password, licenseType);
 

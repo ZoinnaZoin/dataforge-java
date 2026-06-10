@@ -10,4 +10,5 @@ public interface ILicenseService {
     void revokeLicense(String key);
     void trackUsage(String key);
     License getLicense(String key);
+    License getLicenseByTenantId(String tenantId);
 }

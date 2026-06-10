@@ -76,13 +76,16 @@ public class UserRepository implements IUserRepository {
 
     private List<User> loadAll() {
         try {
-            String encoded = new String(Files.readAllBytes(Paths.get(filePath)));
+            File f = new File(filePath);
+            if (!f.exists() || f.length() == 0) return new ArrayList<>();
+            String encoded = new String(Files.readAllBytes(Paths.get(filePath))).trim();
             if (encoded.isEmpty()) return new ArrayList<>();
-            String json = new String(Base64.getDecoder().decode(encoded.trim()));
+            String json = new String(Base64.getDecoder().decode(encoded));
             Type listType = new TypeToken<List<User>>(){}.getType();
             List<User> users = gson.fromJson(json, listType);
             return users != null ? users : new ArrayList<>();
         } catch (Exception e) {
+            System.err.println("[UserRepo] loadAll error: " + e.getMessage());
             return new ArrayList<>();
         }
     }
