@@ -2,8 +2,8 @@ package com.dataforge.license;
 
 public class LicenseService implements ILicenseService {
 
-    // private LicenseFactory factory;
-    // private List<IValidationStrategy> strategies;
+    private LicenseFactory factory;
+    private List<IValidationStrategy> strategies;
     private ILicenseRepository repository;
 
     public LicenseService() {
@@ -24,7 +24,7 @@ public class LicenseService implements ILicenseService {
     public void revokeLicense(String key) {
         License license = repository.findByKey(key);
         if (license != null) {
-            // license.setStatus("REVOKED");
+            license.setStatus("REVOKED");
             repository.save(license);
         }
     }
@@ -33,7 +33,7 @@ public class LicenseService implements ILicenseService {
     public void trackUsage(String key) {
         License license = repository.findByKey(key);
         if (license != null) {
-            // license.incrementUsage();
+            license.incrementUsage();
             repository.save(license);
         }
     }
