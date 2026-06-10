@@ -1,33 +1,64 @@
 package com.dataforge.core;
 
-import com.dataforge.shared.MatchData;
-import com.dataforge.shared.TopScorerData;
-import java.util.List;
-import java.util.Map;
-import java.util.HashMap;
+import com.dataforge.shared.*;
+
+import java.util.*;
 import java.util.stream.Collectors;
 
-public class AggregationStrategy {
+/**
+ * AggregationStrategy - Strategy Pattern
+ * Licence PREMIUM : 3 CSV, agregations cross-CSV + batch
+ */
+public class AggregationStrategy implements IProcessingStrategy {
 
-    public Map<String, Integer> aggregateGoalsByTeam(List<MatchData> matches) {
-        Map<String, Integer> goalsByTeam = new HashMap<>();
+    private final MatchCsvParser matchParser         = new MatchCsvParser();
+    private final TopScorerCsvParser scorerParser    = new TopScorerCsvParser();
+    private final EditionCsvParser editionParser     = new EditionCsvParser();
 
-        for (MatchData match : matches) {
-            String t1 = match.getTeam1();
-            String t2 = match.getTeam2();
+    @Override
+    public Result process(List<String> filePaths) {
+        Result result = new Result();
 
-            goalsByTeam.put(t1, goalsByTeam.getOrDefault(t1, 0) + match.getScore1());
-            goalsByTeam.put(t2, goalsByTeam.getOrDefault(t2, 0) + match.getScore2());
+        if (filePaths == null || filePaths.size() < 3) {
+            result.setSuccess(false);
+            result.setMessage("Trois fichiers CSV requis pour la licence Premium.");
+            return result;
         }
 
-        return goalsByTeam;
+        List<MatchData> matches     = matchParser.parse(filePaths.get(0));
+        List<TopScorerData> scorers = scorerParser.parse(filePaths.get(1));
+        List<EditionData> editions  = editionParser.parse(filePaths.get(2));
+
+        result.setSuccess(true);
+        result.setMessage("Agregation complete : " + matches.size() + " matchs, "
+                + scorers.size() + " buteurs, " + editions.size() + " editions.");
+        result.setMatchRows(matches);
+        result.setScorerRows(scorers);
+        result.setEditionRows(editions);
+        return result;
     }
 
-    public Map<String, Double> calculateAverageAssists(List<TopScorerData> scorers) {
-        return scorers.stream()
-                .collect(Collectors.groupingBy(
-                        TopScorerData::getPlayer,
-                        Collectors.averagingDouble(s -> (double) s.getAssists() / s.getMatchesPlayed())
+    // Classement des champions toutes editions confondues
+    public Map<String, Long> classementChampions(List<EditionData> editions) {
+        return editions.stream()
+                .collect(Collectors.groupingBy(EditionData::getChampion, Collectors.counting()))
+                .entrySet().stream()
+                .sorted(Map.Entry.<String, Long>comparingByValue().reversed())
+                .collect(Collectors.toMap(
+                        Map.Entry::getKey,
+                        Map.Entry::getValue,
+                        (e1, e2) -> e1,
+                        LinkedHashMap::new
                 ));
+    }
+
+    // Total de buts par equipe sur tous les matchs
+    public Map<String, Integer> butsTotauxParEquipe(List<MatchData> matches) {
+        Map<String, Integer> buts = new HashMap<>();
+        for (MatchData m : matches) {
+            buts.merge(m.getTeam1(), m.getScore1(), Integer::sum);
+            buts.merge(m.getTeam2(), m.getScore2(), Integer::sum);
+        }
+        return buts;
     }
 }

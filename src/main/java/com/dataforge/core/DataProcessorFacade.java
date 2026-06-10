@@ -1,16 +1,87 @@
 package com.dataforge.core;
 
+import com.dataforge.license.ILicenseService;
+import com.dataforge.license.License;
+import com.dataforge.license.TrialLicense;
+import com.dataforge.license.StandardLicense;
+import com.dataforge.license.PremiumLicense;
+import com.dataforge.license.AppLogger;
+import com.dataforge.license.AppConfig;
+import com.dataforge.shared.Result;
+
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * DataProcessorFacade - Facade Pattern
+ * Orchestre la validation de licence, le choix de strategie et les observers
+ */
 public class DataProcessorFacade implements IDataProcessorFacade {
 
+    private final ILicenseService licenseService;
     private final List<IProcessingObserver> observers;
-    private final AggregationStrategy aggregationStrategy;
+    private final AppLogger logger;
+    private final AppConfig config;
 
-    public DataProcessorFacade(AggregationStrategy aggregationStrategy) {
-        this.observers = new ArrayList<>();
-        this.aggregationStrategy = aggregationStrategy;
+    public DataProcessorFacade(ILicenseService licenseService) {
+        this.licenseService = licenseService;
+        this.observers      = new ArrayList<>();
+        this.logger         = AppLogger.getInstance();
+        this.config         = AppConfig.getInstance();
+
+        // Ajoute le logger observer par defaut
+        this.observers.add(new LoggerObserver());
+    }
+
+    @Override
+    public Result processData(List<String> filePaths, String licenseKey, String userId) {
+        // Notifie le debut
+        for (IProcessingObserver obs : observers) {
+            obs.onStart(filePaths.toString());
+        }
+
+        // Valide la licence
+        if (!licenseService.validateLicense(licenseKey)) {
+            Result error = new Result();
+            error.setSuccess(false);
+            error.setMessage("[ERREUR] Licence invalide ou expiree.");
+            for (IProcessingObserver obs : observers) obs.onError(error.getMessage());
+            return error;
+        }
+
+        // Selectionne la strategie selon le type de licence
+        License license = licenseService.getLicense(licenseKey);
+        IProcessingStrategy strategy = selectStrategy(license, filePaths);
+
+        // Execute le traitement
+        Result result = strategy.process(filePaths);
+
+        // Notifie la fin
+        for (IProcessingObserver obs : observers) obs.onEnd(result);
+
+        return result;
+    }
+
+    @Override
+    public Result batchProcess(List<String> filePaths, String licenseKey) {
+        logger.debug("Batch processing lance");
+
+        if (!licenseService.validateLicense(licenseKey)) {
+            Result error = new Result();
+            error.setSuccess(false);
+            error.setMessage("[ERREUR] Licence invalide pour le batch.");
+            return error;
+        }
+
+        License license = licenseService.getLicense(licenseKey);
+        if (!(license instanceof PremiumLicense)) {
+            Result error = new Result();
+            error.setSuccess(false);
+            error.setMessage("[ERREUR] Le batch processing necessite une licence Premium.");
+            return error;
+        }
+
+        return new AggregationStrategy().process(filePaths);
     }
 
     @Override
@@ -20,35 +91,17 @@ public class DataProcessorFacade implements IDataProcessorFacade {
         }
     }
 
-    @Override
-    public void removeObserver(IProcessingObserver observer) {
-        observers.remove(observer);
-    }
+    // Choisit la strategie selon le type de licence
+    private IProcessingStrategy selectStrategy(License license, List<String> filePaths) {
+        String csvPath = config.getCsvPath();
 
-    @Override
-    public void processData() {
-        String processName = "DataForge Core Processing";
-
-        for (IProcessingObserver observer : observers) {
-            observer.onStart(processName);
-        }
-
-        try {
-            for (IProcessingObserver observer : observers) {
-                observer.onProgress(processName, 50, 100);
-            }
-
-            for (IProcessingObserver observer : observers) {
-                observer.onProgress(processName, 100, 100);
-            }
-
-            for (IProcessingObserver observer : observers) {
-                observer.onFinish(processName, "SUCCESS");
-            }
-        } catch (Exception e) {
-            for (IProcessingObserver observer : observers) {
-                observer.onError(processName, e.getMessage());
-            }
+        if (license instanceof TrialLicense) {
+            List<String> trialFiles = List.of(csvPath + "wc_all_matches.csv");
+            return new EditionFilterStrategy(0);
+        } else if (license instanceof StandardLicense) {
+            return new FullStatsStrategy(0, "");
+        } else {
+            return new AggregationStrategy();
         }
     }
 }

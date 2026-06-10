@@ -1,11 +1,10 @@
 package com.dataforge.license;
 
-import java.util.List;
-
+/**
+ * IUserRepository - Interface de persistance des utilisateurs
+ */
 public interface IUserRepository {
     void save(User user);
-    User findById(String userId);
     User findByLogin(String login);
     void delete(String userId);
-    List<User> findAll();
 }
