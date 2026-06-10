@@ -1,34 +1,67 @@
 package com.dataforge.license;
 
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.reflect.TypeToken;
+
+import java.io.*;
+import java.lang.reflect.Type;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.ArrayList;
+import java.util.Base64;
 import java.util.List;
 
+/**
+ * UserRepository - Persistance des utilisateurs en JSON + Base64
+ */
 public class UserRepository implements IUserRepository {
 
-    // stockage en mémoire temporaire pour la structure
-    private List<User> users;
+    private final String filePath;
+    private final Gson gson;
 
-    public UserRepository() {
-        this.users = new ArrayList<>();
+    public UserRepository(String filePath) {
+        this.filePath = filePath;
+        this.gson     = new GsonBuilder()
+                .registerTypeAdapter(java.time.LocalDate.class,
+                        new com.google.gson.JsonDeserializer<java.time.LocalDate>() {
+                            public java.time.LocalDate deserialize(com.google.gson.JsonElement json,
+                                                                   java.lang.reflect.Type t,
+                                                                   com.google.gson.JsonDeserializationContext ctx) {
+                                return java.time.LocalDate.parse(json.getAsString());
+                            }
+                        })
+                .registerTypeAdapter(java.time.LocalDate.class,
+                        new com.google.gson.JsonSerializer<java.time.LocalDate>() {
+                            public com.google.gson.JsonElement serialize(java.time.LocalDate src,
+                                                                         java.lang.reflect.Type t,
+                                                                         com.google.gson.JsonSerializationContext ctx) {
+                                return new com.google.gson.JsonPrimitive(src.toString());
+                            }
+                        })
+                .create();
+        initFile();
+    }
+
+    private void initFile() {
+        File file = new File(filePath);
+        if (!file.exists()) {
+            file.getParentFile().mkdirs();
+            saveAll(new ArrayList<>());
+        }
     }
 
     @Override
     public void save(User user) {
+        List<User> users = loadAll();
         users.removeIf(u -> u.getUserId().equals(user.getUserId()));
         users.add(user);
-    }
-
-    @Override
-    public User findById(String userId) {
-        return users.stream()
-                .filter(u -> u.getUserId().equals(userId))
-                .findFirst()
-                .orElse(null);
+        saveAll(users);
     }
 
     @Override
     public User findByLogin(String login) {
-        return users.stream()
+        return loadAll().stream()
                 .filter(u -> u.getLogin().equals(login))
                 .findFirst()
                 .orElse(null);
@@ -36,11 +69,31 @@ public class UserRepository implements IUserRepository {
 
     @Override
     public void delete(String userId) {
+        List<User> users = loadAll();
         users.removeIf(u -> u.getUserId().equals(userId));
+        saveAll(users);
     }
 
-    @Override
-    public List<User> findAll() {
-        return new ArrayList<>(users);
+    private List<User> loadAll() {
+        try {
+            String encoded = new String(Files.readAllBytes(Paths.get(filePath)));
+            if (encoded.isEmpty()) return new ArrayList<>();
+            String json = new String(Base64.getDecoder().decode(encoded.trim()));
+            Type listType = new TypeToken<List<User>>(){}.getType();
+            List<User> users = gson.fromJson(json, listType);
+            return users != null ? users : new ArrayList<>();
+        } catch (Exception e) {
+            return new ArrayList<>();
+        }
+    }
+
+    private void saveAll(List<User> users) {
+        try (FileWriter writer = new FileWriter(filePath)) {
+            String json    = gson.toJson(users);
+            String encoded = Base64.getEncoder().encodeToString(json.getBytes());
+            writer.write(encoded);
+        } catch (IOException e) {
+            System.err.println("[UserRepository] Erreur ecriture : " + e.getMessage());
+        }
     }
 }

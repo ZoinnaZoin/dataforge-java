@@ -1,24 +1,51 @@
 package com.dataforge.license;
+
+import java.util.Arrays;
 import java.util.List;
 
+/**
+ * LicenseService - Service principal de gestion des licences
+ */
 public class LicenseService implements ILicenseService {
 
-    private LicenseFactory factory;
-    private List<IValidationStrategy> strategies;
-    private ILicenseRepository repository;
+    private final LicenseFactory factory;
+    private final List<IValidationStrategy> strategies;
+    private final ILicenseRepository repository;
 
-    public LicenseService() {
-        this.repository = new EncryptedJsonLicenseRepository();
+    public LicenseService(ILicenseRepository repository) {
+        this.repository = repository;
+        this.factory    = new LicenseFactory();
+        this.strategies = Arrays.asList(
+                new ExpirationValidation(),
+                new UsageLimitValidation(),
+                new TenantUserLimitValidation(10)
+        );
     }
 
     @Override
     public License createLicense(String type, String tenantId) {
-        return null;
+        License license = factory.createLicense(type, tenantId);
+        repository.save(license);
+        return license;
+    }
+
+    @Override
+    public void activateLicense(String key) {
+        License license = repository.findByKey(key);
+        if (license != null) {
+            license.setStatus("ACTIVE");
+            repository.save(license);
+        }
     }
 
     @Override
     public boolean validateLicense(String key) {
-        return false;
+        License license = repository.findByKey(key);
+        if (license == null) return false;
+        for (IValidationStrategy strategy : strategies) {
+            if (!strategy.isValid(license)) return false;
+        }
+        return true;
     }
 
     @Override

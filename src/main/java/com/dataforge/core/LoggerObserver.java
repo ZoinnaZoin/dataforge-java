@@ -1,24 +1,32 @@
 package com.dataforge.core;
 
+import com.dataforge.license.AppLogger;
+import com.dataforge.shared.Result;
+
+/**
+ * LoggerObserver - Observer Pattern
+ * Journalise les evenements de traitement
+ */
 public class LoggerObserver implements IProcessingObserver {
 
+    private final AppLogger logger = AppLogger.getInstance();
+
     @Override
-    public void onStart(String processName) {
-        System.out.println("[INFO] Démarrage du traitement : " + processName);
+    public void onStart(String filePath) {
+        logger.debug("Debut du traitement : " + filePath);
     }
 
     @Override
-    public void onProgress(String processName, int current, int total) {
-        System.out.println("[INFO] Progression [" + processName + "] : " + current + " / " + total);
+    public void onEnd(Result result) {
+        if (result.isSuccess()) {
+            logger.debug("Traitement termine : " + result.getMessage());
+        } else {
+            logger.warning("Traitement echoue : " + result.getMessage());
+        }
     }
 
     @Override
-    public void onFinish(String processName, String result) {
-        System.out.println("[INFO] Fin du traitement [" + processName + "] : " + result);
-    }
-
-    @Override
-    public void onError(String processName, String errorMessage) {
-        System.err.println("[ERROR] Erreur dans [" + processName + "] : " + errorMessage);
+    public void onError(String message) {
+        logger.error("Erreur de traitement : " + message);
     }
 }

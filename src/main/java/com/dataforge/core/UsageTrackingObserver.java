@@ -1,34 +1,37 @@
 package com.dataforge.core;
 
-import java.util.HashMap;
-import java.util.Map;
+import com.dataforge.license.ILicenseService;
+import com.dataforge.shared.Result;
 
+/**
+ * UsageTrackingObserver - Observer Pattern
+ * Incremente le compteur d'usage de la licence apres chaque traitement
+ */
 public class UsageTrackingObserver implements IProcessingObserver {
 
-    private Map<String, Integer> usageCount = new HashMap<>();
+    private final String licenseKey;
+    private final ILicenseService licenseService;
 
-    @Override
-    public void onStart(String processName) {
-        usageCount.put(processName, usageCount.getOrDefault(processName, 0) + 1);
+    public UsageTrackingObserver(String licenseKey, ILicenseService licenseService) {
+        this.licenseKey     = licenseKey;
+        this.licenseService = licenseService;
     }
 
     @Override
-    public void onProgress(String processName, int current, int total) {
+    public void onStart(String filePath) {
+        // Rien au demarrage
     }
 
     @Override
-    public void onFinish(String processName, String result) {
+    public void onEnd(Result result) {
+        if (result.isSuccess()) {
+            // Incremente le compteur uniquement si le traitement a reussi
+            licenseService.trackUsage(licenseKey);
+        }
     }
 
     @Override
-    public void onError(String processName, String errorMessage) {
-    }
-
-    public int getUsage(String processName) {
-        return usageCount.getOrDefault(processName, 0);
-    }
-
-    public Map<String, Integer> getAllUsages() {
-        return usageCount;
+    public void onError(String message) {
+        // Pas d'incrementation en cas d'erreur
     }
 }

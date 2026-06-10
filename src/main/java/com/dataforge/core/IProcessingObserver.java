@@ -1,8 +1,13 @@
 package com.dataforge.core;
 
+import com.dataforge.shared.Result;
+
+/**
+ * IProcessingObserver - Observer Pattern
+ * Notifie les evenements de traitement
+ */
 public interface IProcessingObserver {
-    void onStart(String processName);
-    void onProgress(String processName, int current, int total);
-    void onFinish(String processName, String result);
-    void onError(String processName, String errorMessage);
+    void onStart(String filePath);
+    void onEnd(Result result);
+    void onError(String message);
 }
