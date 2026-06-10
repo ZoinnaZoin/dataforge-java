@@ -1,31 +1,51 @@
 package com.dataforge.shared;
 
+/**
+ * TopScorerData - Represente un meilleur buteur de la Coupe du Monde
+ * Correspond aux colonnes du fichier wc_top_scorers.csv
+ */
 public class TopScorerData {
 
+    private int year;
+    private String player;
+    private String country;
     private int goals;
-    private String firstName;
-    private String lastName;
-    private String teamName;
+    private int assists;
+    private int matchesPlayed;
+    private String teamResult;
 
     public TopScorerData() {}
 
-    // init avec tous les champs
-    public TopScorerData(int goals, String firstName, String lastName, String teamName) {
-        this.goals = goals;
-        this.firstName = firstName;
-        this.lastName = lastName;
-        this.teamName = teamName;
+    public TopScorerData(int year, String player, String country,
+                         int goals, int assists, int matchesPlayed, String teamResult) {
+        this.year         = year;
+        this.player       = player;
+        this.country      = country;
+        this.goals        = goals;
+        this.assists      = assists;
+        this.matchesPlayed = matchesPlayed;
+        this.teamResult   = teamResult;
     }
 
-    public int getGoals() { return goals; }
-    public void setGoals(int goals) { this.goals = goals; }
+    public int getYear()              { return year; }
+    public String getPlayer()         { return player; }
+    public String getCountry()        { return country; }
+    public int getGoals()             { return goals; }
+    public int getAssists()           { return assists; }
+    public int getMatchesPlayed()     { return matchesPlayed; }
+    public String getTeamResult()     { return teamResult; }
 
-    public String getFirstName() { return firstName; }
-    public void setFirstName(String firstName) { this.firstName = firstName; }
+    public void setYear(int year)                    { this.year = year; }
+    public void setPlayer(String player)             { this.player = player; }
+    public void setCountry(String country)           { this.country = country; }
+    public void setGoals(int goals)                  { this.goals = goals; }
+    public void setAssists(int assists)              { this.assists = assists; }
+    public void setMatchesPlayed(int matchesPlayed)  { this.matchesPlayed = matchesPlayed; }
+    public void setTeamResult(String teamResult)     { this.teamResult = teamResult; }
 
-    public String getLastName() { return lastName; }
-    public void setLastName(String lastName) { this.lastName = lastName; }
-
-    public String getTeamName() { return teamName; }
-    public void setTeamName(String teamName) { this.teamName = teamName; }
+    @Override
+    public String toString() {
+        return year + " | " + player + " (" + country + ") | "
+                + goals + " buts | " + teamResult;
+    }
 }
