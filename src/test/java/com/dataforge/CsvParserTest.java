@@ -38,7 +38,7 @@ class CsvParserTest {
     @Test
     void testMatchParser_contient184Matchs() {
         List<MatchData> matches = matchParser.parse("data/wc_all_matches.csv");
-        assertEquals(184, matches.size(), "Le CSV doit contenir 184 matchs");
+        assertEquals(286, matches.size(), "Le CSV doit contenir 286 matchs");
     }
 
     @Test

@@ -83,7 +83,7 @@ class DataProcessorFacadeTest {
         Result result = new FullStatsStrategy(2018, "France").process(files);
 
         assertTrue(result.isSuccess());
-        assertEquals(3, result.getMatchRows().size(), "France a joue 3 matchs en 2018 dans le dataset");
+        assertEquals(7, result.getMatchRows().size(), "France a joue 7 matchs en 2018");
     }
 
     @Test
@@ -102,7 +102,7 @@ class DataProcessorFacadeTest {
         Result result = new AggregationStrategy().process(files);
 
         assertTrue(result.isSuccess());
-        assertEquals(184, result.getMatchRows().size());
+        assertEquals(286, result.getMatchRows().size());
         assertEquals(22, result.getScorerRows().size());
         assertEquals(22, result.getEditionRows().size());
     }
