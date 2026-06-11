@@ -1,22 +1,29 @@
 package com.dataforge.core;
 
-import com.dataforge.shared.*;
+import com.dataforge.shared.MatchData;
+import com.dataforge.shared.EditionData;
+import com.dataforge.shared.TopScorerData;
+import com.dataforge.shared.Result;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 /**
- * AggregationStrategy - Strategy Pattern
+ * AggregationStrategy - Strategy Pattern.
  * Licence PREMIUM : 3 CSV, agregations cross-CSV + batch
  */
-public class AggregationStrategy implements IProcessingStrategy {
+public final class AggregationStrategy implements IProcessingStrategy {
 
     private final MatchCsvParser matchParser         = new MatchCsvParser();
     private final TopScorerCsvParser scorerParser    = new TopScorerCsvParser();
     private final EditionCsvParser editionParser     = new EditionCsvParser();
 
     @Override
-    public Result process(List<String> filePaths) {
+    public Result process(final List<String> filePaths) {
         Result result = new Result();
 
         if (filePaths == null || filePaths.size() < 3) {
@@ -39,7 +46,7 @@ public class AggregationStrategy implements IProcessingStrategy {
     }
 
     // Classement des champions toutes editions confondues
-    public Map<String, Long> classementChampions(List<EditionData> editions) {
+    public Map<String, Long> classementChampions(final List<EditionData> editions) {
         return editions.stream()
                 .collect(Collectors.groupingBy(EditionData::getChampion, Collectors.counting()))
                 .entrySet().stream()
@@ -53,7 +60,7 @@ public class AggregationStrategy implements IProcessingStrategy {
     }
 
     // Total de buts par equipe sur tous les matchs
-    public Map<String, Integer> butsTotauxParEquipe(List<MatchData> matches) {
+    public Map<String, Integer> butsTotauxParEquipe(final List<MatchData> matches) {
         Map<String, Integer> buts = new HashMap<>();
         for (MatchData m : matches) {
             buts.merge(m.getTeam1(), m.getScore1(), Integer::sum);

@@ -4,20 +4,20 @@ import com.dataforge.license.AppLogger;
 import com.dataforge.shared.Result;
 
 /**
- * LoggerObserver - Observer Pattern
+ * LoggerObserver - Observer Pattern.
  * Journalise les evenements de traitement
  */
-public class LoggerObserver implements IProcessingObserver {
+public final class LoggerObserver implements IProcessingObserver {
 
     private final AppLogger logger = AppLogger.getInstance();
 
     @Override
-    public void onStart(String filePath) {
+    public void onStart(final String filePath) {
         logger.debug("Debut du traitement : " + filePath);
     }
 
     @Override
-    public void onEnd(Result result) {
+    public void onEnd(final Result result) {
         if (result.isSuccess()) {
             logger.debug("Traitement termine : " + result.getMessage());
         } else {
@@ -26,7 +26,7 @@ public class LoggerObserver implements IProcessingObserver {
     }
 
     @Override
-    public void onError(String message) {
+    public void onError(final String message) {
         logger.error("Erreur de traitement : " + message);
     }
 }

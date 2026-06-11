@@ -4,7 +4,12 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
 
-import java.io.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.lang.reflect.Type;
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -13,29 +18,29 @@ import java.util.Base64;
 import java.util.List;
 
 /**
- * UserRepository - Persistance des utilisateurs en JSON + Base64
+ * UserRepository - Persistance des utilisateurs en JSON + Base64.
  */
-public class UserRepository implements IUserRepository {
+public final class UserRepository implements IUserRepository {
 
     private final String filePath;
     private final Gson gson;
 
-    public UserRepository(String filePath) {
+    public UserRepository(final String filePath) {
         this.filePath = filePath;
         this.gson     = new GsonBuilder()
                 .registerTypeAdapter(java.time.LocalDate.class,
                         new com.google.gson.JsonDeserializer<java.time.LocalDate>() {
                             public java.time.LocalDate deserialize(com.google.gson.JsonElement json,
-                                                                   java.lang.reflect.Type t,
-                                                                   com.google.gson.JsonDeserializationContext ctx) {
+                                    java.lang.reflect.Type t,
+                                    com.google.gson.JsonDeserializationContext ctx) {
                                 return java.time.LocalDate.parse(json.getAsString());
                             }
                         })
                 .registerTypeAdapter(java.time.LocalDate.class,
                         new com.google.gson.JsonSerializer<java.time.LocalDate>() {
                             public com.google.gson.JsonElement serialize(java.time.LocalDate src,
-                                                                         java.lang.reflect.Type t,
-                                                                         com.google.gson.JsonSerializationContext ctx) {
+                                    java.lang.reflect.Type t,
+                                    com.google.gson.JsonSerializationContext ctx) {
                                 return new com.google.gson.JsonPrimitive(src.toString());
                             }
                         })
@@ -52,7 +57,7 @@ public class UserRepository implements IUserRepository {
     }
 
     @Override
-    public void save(User user) {
+    public void save(final User user) {
         List<User> users = loadAll();
         users.removeIf(u -> u.getUserId().equals(user.getUserId()));
         users.add(user);
@@ -60,7 +65,7 @@ public class UserRepository implements IUserRepository {
     }
 
     @Override
-    public User findByLogin(String login) {
+    public User findByLogin(final String login) {
         return loadAll().stream()
                 .filter(u -> u.getLogin().equals(login))
                 .findFirst()
@@ -68,7 +73,7 @@ public class UserRepository implements IUserRepository {
     }
 
     @Override
-    public void delete(String userId) {
+    public void delete(final String userId) {
         List<User> users = loadAll();
         users.removeIf(u -> u.getUserId().equals(userId));
         saveAll(users);
@@ -81,7 +86,7 @@ public class UserRepository implements IUserRepository {
             String encoded = new String(Files.readAllBytes(Paths.get(filePath))).trim();
             if (encoded.isEmpty()) return new ArrayList<>();
             String json = new String(Base64.getDecoder().decode(encoded));
-            Type listType = new TypeToken<List<User>>(){}.getType();
+            Type listType = new TypeToken<List<User>>(){ }.getType();
             List<User> users = gson.fromJson(json, listType);
             return users != null ? users : new ArrayList<>();
         } catch (Exception e) {
@@ -90,7 +95,7 @@ public class UserRepository implements IUserRepository {
         }
     }
 
-    private void saveAll(List<User> users) {
+    private void saveAll(final List<User> users) {
         try (FileWriter writer = new FileWriter(filePath)) {
             String json    = gson.toJson(users);
             String encoded = Base64.getEncoder().encodeToString(json.getBytes());

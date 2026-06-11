@@ -5,14 +5,14 @@ import java.util.Arrays;
 import java.util.List;
 
 /**
- * PremiumLicense - Licence premium
+ * PremiumLicense - Licence premium.
  * Acces aux 3 CSV, agregations cross-CSV, batch processing
  */
-public class PremiumLicense extends License {
+public final class PremiumLicense extends License {
 
-    public PremiumLicense() {}
+    public PremiumLicense() { }
 
-    public PremiumLicense(String key, String tenantId, LocalDate expiresAt) {
+    public PremiumLicense(final String key, final String tenantId, final LocalDate expiresAt) {
         super(key, tenantId, expiresAt);
     }
 

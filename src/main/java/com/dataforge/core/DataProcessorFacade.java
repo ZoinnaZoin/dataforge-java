@@ -13,17 +13,17 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * DataProcessorFacade - Facade Pattern
+ * DataProcessorFacade - Facade Pattern.
  * Orchestre la validation de licence, le choix de strategie et les observers
  */
-public class DataProcessorFacade implements IDataProcessorFacade {
+public final class DataProcessorFacade implements IDataProcessorFacade {
 
     private final ILicenseService licenseService;
     private final List<IProcessingObserver> observers;
     private final AppLogger logger;
     private final AppConfig config;
 
-    public DataProcessorFacade(ILicenseService licenseService) {
+    public DataProcessorFacade(final ILicenseService licenseService) {
         this.licenseService = licenseService;
         this.observers      = new ArrayList<>();
         this.logger         = AppLogger.getInstance();
@@ -34,7 +34,7 @@ public class DataProcessorFacade implements IDataProcessorFacade {
     }
 
     @Override
-    public Result processData(List<String> filePaths, String licenseKey, String userId) {
+    public Result processData(final List<String> filePaths, final String licenseKey, final String userId) {
         // Notifie le debut
         for (IProcessingObserver obs : observers) {
             obs.onStart(filePaths.toString());
@@ -63,7 +63,7 @@ public class DataProcessorFacade implements IDataProcessorFacade {
     }
 
     @Override
-    public Result batchProcess(List<String> filePaths, String licenseKey) {
+    public Result batchProcess(final List<String> filePaths, final String licenseKey) {
         logger.debug("Batch processing lance");
 
         if (!licenseService.validateLicense(licenseKey)) {
@@ -85,14 +85,14 @@ public class DataProcessorFacade implements IDataProcessorFacade {
     }
 
     @Override
-    public void addObserver(IProcessingObserver observer) {
+    public void addObserver(final IProcessingObserver observer) {
         if (observer != null && !observers.contains(observer)) {
             observers.add(observer);
         }
     }
 
     // Choisit la strategie selon le type de licence
-    private IProcessingStrategy selectStrategy(License license, List<String> filePaths) {
+    private IProcessingStrategy selectStrategy(final License license, final List<String> filePaths) {
         String csvPath = config.getCsvPath();
 
         if (license instanceof TrialLicense) {

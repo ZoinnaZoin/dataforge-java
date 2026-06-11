@@ -1,9 +1,21 @@
 package com.dataforge.license;
 
-import com.google.gson.*;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonDeserializationContext;
+import com.google.gson.JsonDeserializer;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonSerializationContext;
+import com.google.gson.JsonSerializer;
 import com.google.gson.reflect.TypeToken;
 
-import java.io.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.lang.reflect.Type;
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -13,14 +25,14 @@ import java.util.Base64;
 import java.util.List;
 
 /**
- * EncryptedJsonLicenseRepository - Persistance des licences en JSON + Base64
+ * EncryptedJsonLicenseRepository - Persistance des licences en JSON + Base64.
  */
-public class EncryptedJsonLicenseRepository implements ILicenseRepository {
+public final class EncryptedJsonLicenseRepository implements ILicenseRepository {
 
     private final String filePath;
     private final Gson gson;
 
-    public EncryptedJsonLicenseRepository(String filePath) {
+    public EncryptedJsonLicenseRepository(final String filePath) {
         this.filePath = filePath;
         this.gson = new GsonBuilder()
                 .registerTypeAdapter(LocalDate.class,
@@ -40,7 +52,7 @@ public class EncryptedJsonLicenseRepository implements ILicenseRepository {
     }
 
     @Override
-    public void save(License license) {
+    public void save(final License license) {
         List<LicenseWrapper> wrappers = loadAllWrapped();
         wrappers.removeIf(w -> w.key.equals(license.getKey()));
         wrappers.add(new LicenseWrapper(license));
@@ -48,7 +60,7 @@ public class EncryptedJsonLicenseRepository implements ILicenseRepository {
     }
 
     @Override
-    public License findByKey(String key) {
+    public License findByKey(final String key) {
         return loadAllWrapped().stream()
                 .filter(w -> w.key.equals(key))
                 .map(LicenseWrapper::toLicense)
@@ -57,7 +69,7 @@ public class EncryptedJsonLicenseRepository implements ILicenseRepository {
     }
 
     @Override
-    public License findByTenantId(String tenantId) {
+    public License findByTenantId(final String tenantId) {
         return loadAllWrapped().stream()
                 .filter(w -> tenantId.equals(w.tenantId))
                 .map(LicenseWrapper::toLicense)
@@ -66,7 +78,7 @@ public class EncryptedJsonLicenseRepository implements ILicenseRepository {
     }
 
     @Override
-    public void delete(String key) {
+    public void delete(final String key) {
         List<LicenseWrapper> wrappers = loadAllWrapped();
         wrappers.removeIf(w -> w.key.equals(key));
         saveAllWrapped(wrappers);
@@ -79,7 +91,7 @@ public class EncryptedJsonLicenseRepository implements ILicenseRepository {
             String encoded = new String(Files.readAllBytes(Paths.get(filePath))).trim();
             if (encoded.isEmpty()) return new ArrayList<>();
             String json = new String(Base64.getDecoder().decode(encoded));
-            Type listType = new TypeToken<List<LicenseWrapper>>(){}.getType();
+            Type listType = new TypeToken<List<LicenseWrapper>>(){ }.getType();
             List<LicenseWrapper> list = gson.fromJson(json, listType);
             return list != null ? list : new ArrayList<>();
         } catch (Exception e) {
@@ -88,7 +100,7 @@ public class EncryptedJsonLicenseRepository implements ILicenseRepository {
         }
     }
 
-    private void saveAllWrapped(List<LicenseWrapper> wrappers) {
+    private void saveAllWrapped(final List<LicenseWrapper> wrappers) {
         try (FileWriter writer = new FileWriter(filePath)) {
             String json    = gson.toJson(wrappers);
             String encoded = Base64.getEncoder().encodeToString(json.getBytes());
@@ -100,17 +112,17 @@ public class EncryptedJsonLicenseRepository implements ILicenseRepository {
 
     // Classe interne pour wrapper la licence avec son type
     private static class LicenseWrapper {
-        String type;
-        String key;
-        String tenantId;
-        String expiresAt;
-        int usageCount;
-        String status;
+        private String type;
+        private String key;
+        private String tenantId;
+        private String expiresAt;
+        private int usageCount;
+        private String status;
         // Champs specifiques Trial
-        int maxUsage;
-        String lastResetDate;
+        private int maxUsage;
+        private String lastResetDate;
 
-        LicenseWrapper() {}
+        LicenseWrapper() { }
 
         LicenseWrapper(License license) {
             this.key        = license.getKey();

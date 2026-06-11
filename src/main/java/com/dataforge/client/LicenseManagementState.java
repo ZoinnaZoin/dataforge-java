@@ -1,10 +1,10 @@
 package com.dataforge.client;
 
 /**
- * LicenseManagementState - State Pattern
+ * LicenseManagementState - State Pattern.
  * Etat de gestion des licences
  */
-public class LicenseManagementState implements IAppState {
+public final class LicenseManagementState implements IAppState {
 
     @Override
     public void displayMenu() {
@@ -16,7 +16,7 @@ public class LicenseManagementState implements IAppState {
     }
 
     @Override
-    public void handle(CLIApp app, String input) {
+    public void handle(final CLIApp app, final String input) {
         switch (input.trim()) {
             case "1" -> {
                 String type = app.getCurrentLicenseType();

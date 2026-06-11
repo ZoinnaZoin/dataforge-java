@@ -1,15 +1,23 @@
 package com.dataforge.client;
 
-import com.dataforge.core.*;
-import com.dataforge.shared.*;
+import com.dataforge.core.EditionFilterStrategy;
+import com.dataforge.core.FullStatsStrategy;
+import com.dataforge.core.AggregationStrategy;
+import com.dataforge.core.DataProcessorFacade;
+import com.dataforge.core.LoggerObserver;
+import com.dataforge.core.UsageTrackingObserver;
+import com.dataforge.shared.MatchData;
+import com.dataforge.shared.EditionData;
+import com.dataforge.shared.TopScorerData;
+import com.dataforge.shared.Result;
 
 import java.util.List;
 
 /**
- * ProcessingState - State Pattern
+ * ProcessingState - State Pattern.
  * Etat de traitement : menu adapte selon le tier de licence
  */
-public class ProcessingState implements IAppState {
+public final class ProcessingState implements IAppState {
 
     private int step = 0;
     private int filterYear = 0;
@@ -22,11 +30,11 @@ public class ProcessingState implements IAppState {
     }
 
     @Override
-    public void handle(CLIApp app, String input) {
+    public void handle(final CLIApp app, final String input) {
         handleInput(app, input);
     }
 
-    public void handleInput(CLIApp app, String input) {
+    public void handleInput(final CLIApp app, final String input) {
         licenseType = app.getCurrentLicenseType();
         String csvPath = app.getConfig().getCsvPath();
 
@@ -64,8 +72,8 @@ public class ProcessingState implements IAppState {
             case 21 -> {
                 filterTeam = input.trim();
                 List<String> files = List.of(
-                        csvPath + "wc_all_matches.csv",
-                        csvPath + "wc_top_scorers.csv"
+                    csvPath + "wc_all_matches.csv",
+                    csvPath + "wc_top_scorers.csv"
                 );
                 Result result = new FullStatsStrategy(filterYear, filterTeam).process(files);
                 afficherResult(result);
@@ -75,8 +83,8 @@ public class ProcessingState implements IAppState {
                 filterYear = parseYear(input);
                 if (filterYear == -1) { System.out.println("[ERREUR] Annee invalide."); reset(app); return; }
                 List<String> files = List.of(
-                        csvPath + "wc_all_matches.csv",
-                        csvPath + "wc_top_scorers.csv"
+                    csvPath + "wc_all_matches.csv",
+                    csvPath + "wc_top_scorers.csv"
                 );
                 Result result = new FullStatsStrategy(filterYear, "").process(files);
                 afficherScorers(result);
@@ -85,7 +93,7 @@ public class ProcessingState implements IAppState {
         }
     }
 
-    private void traiterChoixMenu(CLIApp app, String choice, String csvPath) {
+    private void traiterChoixMenu(final CLIApp app, final String choice, final String csvPath) {
         switch (licenseType) {
             case "TRIAL" -> {
                 if (choice.equals("1")) { System.out.print("Annee : "); step = 10; }
@@ -113,7 +121,7 @@ public class ProcessingState implements IAppState {
         }
     }
 
-    private void afficherMenuSelon(String licenseType) {
+    private void afficherMenuSelon(final String licenseType) {
         System.out.println("\n── Traitement des donnees ──");
         switch (licenseType) {
             case "TRIAL" -> {
@@ -142,24 +150,24 @@ public class ProcessingState implements IAppState {
         System.out.print("Votre choix : ");
     }
 
-    private void executerAgregation(CLIApp app) {
+    private void executerAgregation(final CLIApp app) {
         String csvPath = app.getConfig().getCsvPath();
         List<String> files = List.of(
-                csvPath + "wc_all_matches.csv",
-                csvPath + "wc_top_scorers.csv",
-                csvPath + "wc_all_editions.csv"
+            csvPath + "wc_all_matches.csv",
+            csvPath + "wc_top_scorers.csv",
+            csvPath + "wc_all_editions.csv"
         );
         Result result = new AggregationStrategy().process(files);
         afficherResult(result);
         reset(app);
     }
 
-    private void executerBatch(CLIApp app) {
+    private void executerBatch(final CLIApp app) {
         System.out.println("[BATCH] Traitement des 3 CSV en cours...");
         executerAgregation(app);
     }
 
-    private void afficherResult(Result result) {
+    private void afficherResult(final Result result) {
         System.out.println();
         if (!result.isSuccess()) {
             System.out.println("  [ERREUR] " + result.getMessage());
@@ -171,14 +179,14 @@ public class ProcessingState implements IAppState {
             System.out.println();
             System.out.println("  ┌─ MATCHS (" + result.getMatchRows().size() + ") " + "─".repeat(50) + "┐");
             System.out.printf("  │ %-6s │ %-18s │ %-18s │ %5s │ %-18s │%n",
-                    "ANNEE", "PHASE", "EQUIPE 1", "SCORE", "EQUIPE 2");
+                "ANNEE", "PHASE", "EQUIPE 1", "SCORE", "EQUIPE 2");
             System.out.println("  ├" + "─".repeat(78) + "┤");
             for (MatchData m : result.getMatchRows()) {
                 String score = m.getScore1() + "-" + m.getScore2();
                 System.out.printf("  │ %-6d │ %-18s │ %-18s │ %5s │ %-18s │%n",
-                        m.getYear(), trunc(m.getStage(), 18),
-                        trunc(m.getTeam1(), 18), score,
-                        trunc(m.getTeam2(), 18));
+                    m.getYear(), trunc(m.getStage(), 18),
+                    trunc(m.getTeam1(), 18), score,
+                    trunc(m.getTeam2(), 18));
             }
             System.out.println("  └" + "─".repeat(78) + "┘");
         }
@@ -190,8 +198,8 @@ public class ProcessingState implements IAppState {
             System.out.println("  ├" + "─".repeat(58) + "┤");
             for (TopScorerData s : result.getScorerRows()) {
                 System.out.printf("  │ %-6d │ %-22s │ %-15s │ %4d │%n",
-                        s.getYear(), trunc(s.getPlayer(), 22),
-                        trunc(s.getCountry(), 15), s.getGoals());
+                    s.getYear(), trunc(s.getPlayer(), 22),
+                    trunc(s.getCountry(), 15), s.getGoals());
             }
             System.out.println("  └" + "─".repeat(58) + "┘");
         }
@@ -204,14 +212,14 @@ public class ProcessingState implements IAppState {
             for (EditionData e : result.getEditionRows()) {
                 String ts = e.getTopScorer() + " (" + e.getTopScorerGoals() + ")";
                 System.out.printf("  │ %-6d │ %-15s │ %-15s │ %-20s │%n",
-                        e.getYear(), trunc(e.getHost(), 15),
-                        trunc(e.getChampion(), 15), trunc(ts, 20));
+                    e.getYear(), trunc(e.getHost(), 15),
+                    trunc(e.getChampion(), 15), trunc(ts, 20));
             }
             System.out.println("  └" + "─".repeat(66) + "┘");
         }
     }
 
-    private void afficherScorers(Result result) {
+    private void afficherScorers(final Result result) {
         System.out.println();
         if (!result.isSuccess()) {
             System.out.println("  [ERREUR] " + result.getMessage());
@@ -222,23 +230,26 @@ public class ProcessingState implements IAppState {
         System.out.println("  ├" + "─".repeat(58) + "┤");
         for (TopScorerData s : result.getScorerRows()) {
             System.out.printf("  │ %-6d │ %-22s │ %-15s │ %4d │%n",
-                    s.getYear(), trunc(s.getPlayer(), 22),
-                    trunc(s.getCountry(), 15), s.getGoals());
+                s.getYear(), trunc(s.getPlayer(), 22),
+                trunc(s.getCountry(), 15), s.getGoals());
         }
         System.out.println("  └" + "─".repeat(58) + "┘");
     }
 
-    private String trunc(String s, int max) {
+    private String trunc(final String s, final int max) {
         if (s == null) return "";
         return s.length() > max ? s.substring(0, max - 2) + ".." : s;
     }
 
-    private int parseYear(String input) {
-        try { return Integer.parseInt(input.trim()); }
-        catch (NumberFormatException e) { return -1; }
+    private int parseYear(final String input) {
+        try {
+            return Integer.parseInt(input.trim());
+        } catch (NumberFormatException e) {
+            return -1;
+        }
     }
 
-    private void reset(CLIApp app) {
+    private void reset(final CLIApp app) {
         step = 0;
         filterYear = 0;
         filterTeam = "";

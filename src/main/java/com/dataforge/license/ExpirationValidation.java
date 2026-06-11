@@ -3,13 +3,13 @@ package com.dataforge.license;
 import java.time.LocalDate;
 
 /**
- * ExpirationValidation - Strategy Pattern
+ * ExpirationValidation - Strategy Pattern.
  * Verifie que la licence n'est pas expiree
  */
-public class ExpirationValidation implements IValidationStrategy {
+public final class ExpirationValidation implements IValidationStrategy {
 
     @Override
-    public boolean isValid(License license) {
+    public boolean isValid(final License license) {
         // Verifie que la licence est ACTIVE
         if (!"ACTIVE".equals(license.getStatus())) {
             return false;

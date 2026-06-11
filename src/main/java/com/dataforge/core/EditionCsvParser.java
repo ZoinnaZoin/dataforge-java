@@ -9,15 +9,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * EditionCsvParser - Lit le fichier wc_all_editions.csv
+ * EditionCsvParser - Lit le fichier wc_all_editions.csv.
  * Colonnes : edition, year, host, champion, runner_up, third_place, fourth_place,
  *            teams, matches, goals, goals_per_match, attendance, top_scorer,
  *            top_scorer_country, top_scorer_goals, start_date, end_date, final_city, host_won, format
  */
-public class EditionCsvParser implements ICsvParser<EditionData> {
+public final class EditionCsvParser implements ICsvParser<EditionData> {
 
     @Override
-    public List<EditionData> parse(String filePath) {
+    public List<EditionData> parse(final String filePath) {
         List<EditionData> editions = new ArrayList<>();
 
         try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
@@ -60,7 +60,7 @@ public class EditionCsvParser implements ICsvParser<EditionData> {
         return editions;
     }
 
-    private int parseIntSafe(String value) {
+    private int parseIntSafe(final String value) {
         try {
             return Integer.parseInt(value);
         } catch (NumberFormatException e) {
@@ -68,7 +68,7 @@ public class EditionCsvParser implements ICsvParser<EditionData> {
         }
     }
 
-    private double parseDoubleSafe(String value) {
+    private double parseDoubleSafe(final String value) {
         try {
             return Double.parseDouble(value);
         } catch (NumberFormatException e) {

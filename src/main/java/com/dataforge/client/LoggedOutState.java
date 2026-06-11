@@ -1,11 +1,11 @@
 package com.dataforge.client;
 
 /**
- * LoggedOutState - State Pattern
+ * LoggedOutState - State Pattern.
  * Etat initial : l'utilisateur n'est pas connecte
  * Actions disponibles : login, s'inscrire, quitter
  */
-public class LoggedOutState implements IAppState {
+public final class LoggedOutState implements IAppState {
 
     @Override
     public void displayMenu() {
@@ -19,7 +19,7 @@ public class LoggedOutState implements IAppState {
     }
 
     @Override
-    public void handle(CLIApp app, String input) {
+    public void handle(final CLIApp app, final String input) {
         switch (input.trim()) {
             case "1" -> app.setState(new LoginState());
             case "2" -> app.setState(new RegisterState());

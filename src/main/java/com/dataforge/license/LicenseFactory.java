@@ -4,18 +4,18 @@ import java.time.LocalDate;
 import java.util.UUID;
 
 /**
- * LicenseFactory - Factory Pattern
+ * LicenseFactory - Factory Pattern.
  * Cree les licences selon le type demande
  */
-public class LicenseFactory {
+public final class LicenseFactory {
 
     /**
-     * Cree une licence selon le type
+     * Cree une licence selon le type.
      * @param type      "TRIAL", "STANDARD" ou "PREMIUM"
      * @param tenantId  identifiant du tenant
      * @return          la licence creee
      */
-    public License createLicense(String type, String tenantId) {
+    public License createLicense(final String type, final String tenantId) {
         // Genere une cle unique pour la licence
         String key = type.toUpperCase() + "-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
 

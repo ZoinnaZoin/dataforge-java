@@ -9,13 +9,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * TopScorerCsvParser - Lit le fichier wc_top_scorers.csv
+ * TopScorerCsvParser - Lit le fichier wc_top_scorers.csv.
  * Colonnes : edition, year, player, country, position, goals, assists, penalties, matches_played, host, team_result
  */
-public class TopScorerCsvParser implements ICsvParser<TopScorerData> {
+public final class TopScorerCsvParser implements ICsvParser<TopScorerData> {
 
     @Override
-    public List<TopScorerData> parse(String filePath) {
+    public List<TopScorerData> parse(final String filePath) {
         List<TopScorerData> scorers = new ArrayList<>();
 
         try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
@@ -55,7 +55,7 @@ public class TopScorerCsvParser implements ICsvParser<TopScorerData> {
         return scorers;
     }
 
-    private int parseIntSafe(String value) {
+    private int parseIntSafe(final String value) {
         try {
             return Integer.parseInt(value);
         } catch (NumberFormatException e) {

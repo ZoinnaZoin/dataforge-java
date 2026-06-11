@@ -1,11 +1,11 @@
 package com.dataforge.license;
 
 /**
- * ILicenseRepository - Interface de persistance des licences
+ * ILicenseRepository - Interface de persistance des licences.
  */
 public interface ILicenseRepository {
-    void save(License license);
-    License findByKey(String key);
-    License findByTenantId(String tenantId);
-    void delete(String key);
+    void save(final License license);
+    License findByKey(final String key);
+    License findByTenantId(final String tenantId);
+    void delete(final String key);
 }

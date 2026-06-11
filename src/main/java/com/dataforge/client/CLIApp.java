@@ -1,15 +1,28 @@
 package com.dataforge.client;
 
-import com.dataforge.license.*;
+import com.dataforge.license.IAuthService;
+import com.dataforge.license.ILicenseService;
+import com.dataforge.license.ILicenseRepository;
+import com.dataforge.license.IUserRepository;
+import com.dataforge.license.LicenseService;
+import com.dataforge.license.UserRepository;
+import com.dataforge.license.AuthService;
+import com.dataforge.license.EncryptedJsonLicenseRepository;
+import com.dataforge.license.TenantManager;
+import com.dataforge.license.License;
+import com.dataforge.license.TrialLicense;
+import com.dataforge.license.StandardLicense;
+import com.dataforge.license.PremiumLicense;
+import com.dataforge.license.User;
 import com.dataforge.license.AppConfig;
 import com.dataforge.license.AppLogger;
 
 import java.util.Scanner;
 
 /**
- * CLIApp - Point d'entree de l'application
+ * CLIApp - Point d'entree de l'application.
  */
-public class CLIApp {
+public final class CLIApp {
 
     private IAppState currentState;
     private boolean running;
@@ -71,7 +84,7 @@ public class CLIApp {
         logger.debug("Arret de DataForge CLI");
     }
 
-    public static void main(String[] args) {
+    public static void main(final String[] args) {
         new CLIApp().run();
     }
 
@@ -85,15 +98,37 @@ public class CLIApp {
         return "NONE";
     }
 
-    public IAppState getCurrentState()              { return currentState; }
-    public void setState(IAppState state)           { this.currentState = state; }
-    public boolean isRunning()                      { return running; }
-    public void setRunning(boolean running)         { this.running = running; }
-    public User getCurrentUser()                    { return currentUser; }
-    public void setCurrentUser(User user)           { this.currentUser = user; }
-    public IAuthService getAuthService()            { return authService; }
-    public ILicenseService getLicenseService()      { return licenseService; }
-    public TenantManager getTenantManager()         { return tenantManager; }
-    public AppConfig getConfig()                    { return config; }
-    public AppLogger getLogger()                    { return logger; }
+    public IAppState getCurrentState()              {
+        return currentState;
+    }
+    public void setState(final IAppState state)           {
+        this.currentState = state;
+    }
+    public boolean isRunning()                      {
+        return running;
+    }
+    public void setRunning(final boolean running)         {
+        this.running = running;
+    }
+    public User getCurrentUser()                    {
+        return currentUser;
+    }
+    public void setCurrentUser(final User user)           {
+        this.currentUser = user;
+    }
+    public IAuthService getAuthService()            {
+        return authService;
+    }
+    public ILicenseService getLicenseService()      {
+        return licenseService;
+    }
+    public TenantManager getTenantManager()         {
+        return tenantManager;
+    }
+    public AppConfig getConfig()                    {
+        return config;
+    }
+    public AppLogger getLogger()                    {
+        return logger;
+    }
 }

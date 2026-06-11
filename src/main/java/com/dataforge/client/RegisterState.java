@@ -4,10 +4,10 @@ import com.dataforge.license.IAuthService;
 import com.dataforge.license.User;
 
 /**
- * RegisterState - State Pattern
+ * RegisterState - State Pattern.
  * Etat d'inscription : l'utilisateur cree un compte et choisit son plan
  */
-public class RegisterState implements IAppState {
+public final class RegisterState implements IAppState {
 
     private String login;
     private String password;
@@ -22,7 +22,7 @@ public class RegisterState implements IAppState {
     }
 
     @Override
-    public void handle(CLIApp app, String input) {
+    public void handle(final CLIApp app, final String input) {
         switch (step) {
             case 0 -> {
                 this.login = input.trim();

@@ -8,11 +8,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * FullStatsStrategy - Strategy Pattern
+ * FullStatsStrategy - Strategy Pattern.
  * Licence STANDARD : 2 CSV (wc_all_matches + wc_top_scorers)
  * Filtres combines + top scorers par edition
  */
-public class FullStatsStrategy implements IProcessingStrategy {
+public final class FullStatsStrategy implements IProcessingStrategy {
 
     private final MatchCsvParser matchParser           = new MatchCsvParser();
     private final TopScorerCsvParser topScorerParser   = new TopScorerCsvParser();
@@ -20,13 +20,13 @@ public class FullStatsStrategy implements IProcessingStrategy {
     private int filterYear;
     private String filterTeam;
 
-    public FullStatsStrategy(int filterYear, String filterTeam) {
+    public FullStatsStrategy(final int filterYear, final String filterTeam) {
         this.filterYear = filterYear;
         this.filterTeam = filterTeam;
     }
 
     @Override
-    public Result process(List<String> filePaths) {
+    public Result process(final List<String> filePaths) {
         Result result = new Result();
 
         // Standard : 2 fichiers obligatoires
@@ -79,8 +79,16 @@ public class FullStatsStrategy implements IProcessingStrategy {
         return result;
     }
 
-    public int getFilterYear()                  { return filterYear; }
-    public String getFilterTeam()               { return filterTeam; }
-    public void setFilterYear(int filterYear)   { this.filterYear = filterYear; }
-    public void setFilterTeam(String filterTeam){ this.filterTeam = filterTeam; }
+    public int getFilterYear()                  {
+        return filterYear;
+    }
+    public String getFilterTeam()               {
+        return filterTeam;
+    }
+    public void setFilterYear(final int filterYear)   {
+        this.filterYear = filterYear;
+    }
+    public void setFilterTeam(final String filterTeam){
+        this.filterTeam = filterTeam;
+    }
 }

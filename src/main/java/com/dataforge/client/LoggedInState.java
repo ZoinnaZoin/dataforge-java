@@ -1,13 +1,11 @@
 package com.dataforge.client;
 
-import com.dataforge.license.ILicenseService;
-import com.dataforge.license.License;
 
 /**
- * LoggedInState - State Pattern
+ * LoggedInState - State Pattern.
  * Etat connecte : acces aux fonctionnalites selon la licence
  */
-public class LoggedInState implements IAppState {
+public final class LoggedInState implements IAppState {
 
     @Override
     public void displayMenu() {
@@ -20,7 +18,7 @@ public class LoggedInState implements IAppState {
     }
 
     @Override
-    public void handle(CLIApp app, String input) {
+    public void handle(final CLIApp app, final String input) {
         switch (input.trim()) {
             case "1" -> app.setState(new ProcessingState());
             case "2" -> app.setState(new LicenseManagementState());

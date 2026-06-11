@@ -5,23 +5,22 @@ import com.dataforge.shared.Result;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Scanner;
 
 /**
- * EditionFilterStrategy - Strategy Pattern
+ * EditionFilterStrategy - Strategy Pattern.
  * Licence TRIAL : 1 CSV (wc_all_matches.csv), filtrage par annee uniquement
  */
-public class EditionFilterStrategy implements IProcessingStrategy {
+public final class EditionFilterStrategy implements IProcessingStrategy {
 
     private final MatchCsvParser parser = new MatchCsvParser();
     private int filterYear;
 
-    public EditionFilterStrategy(int filterYear) {
+    public EditionFilterStrategy(final int filterYear) {
         this.filterYear = filterYear;
     }
 
     @Override
-    public Result process(List<String> filePaths) {
+    public Result process(final List<String> filePaths) {
         Result result = new Result();
 
         // Trial : on utilise seulement le premier fichier (matches)
@@ -54,6 +53,10 @@ public class EditionFilterStrategy implements IProcessingStrategy {
         return result;
     }
 
-    public int getFilterYear()              { return filterYear; }
-    public void setFilterYear(int filterYear){ this.filterYear = filterYear; }
+    public int getFilterYear()              {
+        return filterYear;
+    }
+    public void setFilterYear(final int filterYear){
+        this.filterYear = filterYear;
+    }
 }

@@ -1,10 +1,10 @@
 package com.dataforge.client;
 
 /**
- * UserManagementState - State Pattern
+ * UserManagementState - State Pattern.
  * Etat de gestion des utilisateurs
  */
-public class UserManagementState implements IAppState {
+public final class UserManagementState implements IAppState {
 
     @Override
     public void displayMenu() {
@@ -16,7 +16,7 @@ public class UserManagementState implements IAppState {
     }
 
     @Override
-    public void handle(CLIApp app, String input) {
+    public void handle(final CLIApp app, final String input) {
         switch (input.trim()) {
             case "1" -> {
                 System.out.println("[INFO] Login : " + app.getCurrentUser().getLogin());

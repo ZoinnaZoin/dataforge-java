@@ -5,22 +5,22 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * AuthService - Gestion de l'authentification et de l'inscription
+ * AuthService - Gestion de l'authentification et de l'inscription.
  */
-public class AuthService implements IAuthService {
+public final class AuthService implements IAuthService {
 
     private final IUserRepository userRepository;
     private final ILicenseService licenseService;
     private final Set<String> activeSessions;
 
-    public AuthService(IUserRepository userRepository, ILicenseService licenseService) {
+    public AuthService(final IUserRepository userRepository, final ILicenseService licenseService) {
         this.userRepository  = userRepository;
         this.licenseService  = licenseService;
         this.activeSessions  = new HashSet<>();
     }
 
     @Override
-    public User register(String login, String pwd, String licenseType) {
+    public User register(final String login, final String pwd, final String licenseType) {
         // Verifie si le login existe deja
         if (userRepository.findByLogin(login) != null) {
             return null;
@@ -42,7 +42,7 @@ public class AuthService implements IAuthService {
     }
 
     @Override
-    public User login(String login, String pwd) {
+    public User login(final String login, final String pwd) {
         User user = userRepository.findByLogin(login);
         if (user != null && user.getPasswordHash().equals(pwd)) {
             activeSessions.add(user.getUserId());
@@ -52,12 +52,12 @@ public class AuthService implements IAuthService {
     }
 
     @Override
-    public void logout(String userId) {
+    public void logout(final String userId) {
         activeSessions.remove(userId);
     }
 
     @Override
-    public boolean isAuthenticated(String userId) {
+    public boolean isAuthenticated(final String userId) {
         return activeSessions.contains(userId);
     }
 

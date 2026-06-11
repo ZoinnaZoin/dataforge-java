@@ -4,7 +4,11 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.util.Properties;
 
-public class AppConfig {
+/**
+ * AppConfig - Singleton.
+ * Lit la configuration depuis config/app.properties
+ */
+public final class AppConfig {
 
     private static AppConfig instance;
 
@@ -27,7 +31,7 @@ public class AppConfig {
     }
 
     // Charge le fichier app.properties
-    private void load(String filePath) {
+    private void load(final String filePath) {
         Properties props = new Properties();
         try (FileInputStream fis = new FileInputStream(filePath)) {
             props.load(fis);
@@ -45,8 +49,16 @@ public class AppConfig {
         }
     }
 
-    public String getLogLevel()    { return logLevel; }
-    public String getCsvPath()     { return csvPath; }
-    public String getLicenseFile() { return licenseFile; }
-    public String getUsersFile()   { return usersFile; }
+    public String getLogLevel()    {
+        return logLevel;
+    }
+    public String getCsvPath()     {
+        return csvPath;
+    }
+    public String getLicenseFile() {
+        return licenseFile;
+    }
+    public String getUsersFile()   {
+        return usersFile;
+    }
 }

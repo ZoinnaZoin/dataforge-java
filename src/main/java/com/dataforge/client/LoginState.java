@@ -1,13 +1,12 @@
 package com.dataforge.client;
 
-import com.dataforge.license.IAuthService;
 import com.dataforge.license.User;
 
 /**
- * LoginState - State Pattern
+ * LoginState - State Pattern.
  * Etat de connexion
  */
-public class LoginState implements IAppState {
+public final class LoginState implements IAppState {
 
     private String login;
     private int step = 0;
@@ -21,7 +20,7 @@ public class LoginState implements IAppState {
     }
 
     @Override
-    public void handle(CLIApp app, String input) {
+    public void handle(final CLIApp app, final String input) {
         switch (step) {
             case 0 -> {
                 this.login = input.trim();

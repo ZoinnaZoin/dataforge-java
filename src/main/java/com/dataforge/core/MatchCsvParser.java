@@ -9,13 +9,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * MatchCsvParser - Lit le fichier wc_all_matches.csv
+ * MatchCsvParser - Lit le fichier wc_all_matches.csv.
  * Colonnes : year, stage, team1, score1, score2, team2, venue, city, country, date, notes
  */
-public class MatchCsvParser implements ICsvParser<MatchData> {
+public final class MatchCsvParser implements ICsvParser<MatchData> {
 
     @Override
-    public List<MatchData> parse(String filePath) {
+    public List<MatchData> parse(final String filePath) {
         List<MatchData> matches = new ArrayList<>();
 
         try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
@@ -60,7 +60,7 @@ public class MatchCsvParser implements ICsvParser<MatchData> {
     }
 
     // Parse un score, retourne -1 si vide ou invalide
-    private int parseScore(String value) {
+    private int parseScore(final String value) {
         if (value == null || value.isEmpty()) return -1;
         try {
             return Integer.parseInt(value);
