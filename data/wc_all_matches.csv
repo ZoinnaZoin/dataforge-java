@@ -158,25 +158,127 @@ year,stage,team1,score1,score2,team2,venue,city,country,date,notes
 2014,3rd Place,Brazil,0,3,Netherlands,Estadio Nacional,Brasília,Brazil,2014-07-12,
 2014,Final,Germany,1,0,Argentina,Maracanã,Rio de Janeiro,Brazil,2014-07-13,AET - Götze 113th min
 2018,Group Stage,Russia,5,0,Saudi Arabia,Luzhniki,Moscow,Russia,2018-06-14,Opening match
-2018,Group Stage,Germany,0,1,Mexico,Luzhniki,Moscow,Russia,2018-06-17,Defending champs shocked
-2018,Group Stage,Spain,3,3,Portugal,Fisht Olympic,Sochi,Russia,2018-06-15,Ronaldo hat-trick
-2018,Round of 16,Argentina,1,3,France,Kazan Arena,Kazan,Russia,2018-06-30,Mbappé double - Pavard screamer
+2018,Group Stage,Egypt,0,1,Uruguay,Ekaterinburg Arena,Ekaterinburg,Russia,2018-06-15,Giménez header
+2018,Group Stage,Morocco,0,1,Iran,Saint Petersburg,St Petersburg,Russia,2018-06-15,OG Bouhaddouz
+2018,Group Stage,Portugal,3,3,Spain,Fisht Olympic,Sochi,Russia,2018-06-15,Ronaldo hat-trick
+2018,Group Stage,France,2,1,Australia,Kazan Arena,Kazan,Russia,2018-06-16,VAR - Griezmann pen
+2018,Group Stage,Argentina,1,1,Iceland,Otkrytie Arena,Moscow,Russia,2018-06-16,Messi pen missed
+2018,Group Stage,Peru,0,1,Denmark,Mordovia Arena,Saransk,Russia,2018-06-16,Poulsen goal
+2018,Group Stage,Croatia,2,0,Nigeria,Kaliningrad Stadium,Kaliningrad,Russia,2018-06-16,Modric pen
+2018,Group Stage,Costa Rica,0,1,Serbia,Samara Arena,Samara,Russia,2018-06-17,Kolarov FK
+2018,Group Stage,Germany,0,1,Mexico,Luzhniki,Moscow,Russia,2018-06-17,Lozano goal
+2018,Group Stage,Brazil,1,1,Switzerland,Rostov Arena,Rostov-on-Don,Russia,2018-06-17,Coutinho goal
+2018,Group Stage,Sweden,1,0,South Korea,Nizhny Novgorod,Nizhny Novgorod,Russia,2018-06-18,
+2018,Group Stage,Belgium,3,0,Panama,Fisht Olympic,Sochi,Russia,2018-06-18,Mertens volley
+2018,Group Stage,Tunisia,1,2,England,Volgograd Arena,Volgograd,Russia,2018-06-18,Kane brace
+2018,Group Stage,Colombia,1,2,Japan,Mordovia Arena,Saransk,Russia,2018-06-19,Kagawa pen - Quintero FK
+2018,Group Stage,Poland,1,2,Senegal,Otkrytie Arena,Moscow,Russia,2018-06-19,
+2018,Group Stage,Russia,3,0,Egypt,Saint Petersburg,St Petersburg,Russia,2018-06-19,Salah pen
+2018,Group Stage,Portugal,1,0,Morocco,Luzhniki,Moscow,Russia,2018-06-20,Ronaldo header
+2018,Group Stage,Uruguay,1,0,Saudi Arabia,Rostov Arena,Rostov-on-Don,Russia,2018-06-20,Suárez
+2018,Group Stage,Iran,0,1,Spain,Kazan Arena,Kazan,Russia,2018-06-20,Costa header
+2018,Group Stage,Denmark,1,1,Australia,Samara Arena,Samara,Russia,2018-06-21,
+2018,Group Stage,France,1,0,Peru,Ekaterinburg Arena,Ekaterinburg,Russia,2018-06-21,Mbappé
+2018,Group Stage,Argentina,0,3,Croatia,Nizhny Novgorod,Nizhny Novgorod,Russia,2018-06-21,Rebić volley
+2018,Group Stage,Brazil,2,0,Costa Rica,Saint Petersburg,St Petersburg,Russia,2018-06-22,Coutinho + Neymar
+2018,Group Stage,Nigeria,0,2,Iceland,Volgograd Arena,Volgograd,Russia,2018-06-22,
+2018,Group Stage,Serbia,1,2,Switzerland,Kaliningrad Stadium,Kaliningrad,Russia,2018-06-22,Shaqiri + Xhaka
+2018,Group Stage,Belgium,5,2,Tunisia,Spartak Stadium,Moscow,Russia,2018-06-23,Lukaku brace
+2018,Group Stage,South Korea,0,1,Mexico,Rostov Arena,Rostov-on-Don,Russia,2018-06-23,
+2018,Group Stage,Germany,2,1,Sweden,Fisht Olympic,Sochi,Russia,2018-06-23,Kroos FK 95'
+2018,Group Stage,England,6,1,Panama,Nizhny Novgorod,Nizhny Novgorod,Russia,2018-06-24,Kane hat-trick
+2018,Group Stage,Japan,2,2,Senegal,Ekaterinburg Arena,Ekaterinburg,Russia,2018-06-24,
+2018,Group Stage,Poland,0,3,Colombia,Kazan Arena,Kazan,Russia,2018-06-24,
+2018,Group Stage,Uruguay,3,0,Russia,Samara Arena,Samara,Russia,2018-06-25,Suárez + Cavani
+2018,Group Stage,Saudi Arabia,2,1,Egypt,Volgograd Arena,Volgograd,Russia,2018-06-25,
+2018,Group Stage,Spain,2,2,Morocco,Kaliningrad Stadium,Kaliningrad,Russia,2018-06-25,Isco + Aspas
+2018,Group Stage,Iran,1,1,Portugal,Mordovia Arena,Saransk,Russia,2018-06-25,
+2018,Group Stage,Australia,0,2,Peru,Fisht Olympic,Sochi,Russia,2018-06-26,
+2018,Group Stage,Denmark,0,0,France,Luzhniki,Moscow,Russia,2018-06-26,
+2018,Group Stage,Nigeria,2,1,Argentina,Saint Petersburg,St Petersburg,Russia,2018-06-26,Messi goal
+2018,Group Stage,Iceland,1,2,Croatia,Rostov Arena,Rostov-on-Don,Russia,2018-06-26,
+2018,Group Stage,Mexico,0,3,Sweden,Ekaterinburg Arena,Ekaterinburg,Russia,2018-06-27,Mexico through
+2018,Group Stage,South Korea,2,0,Germany,Kazan Arena,Kazan,Russia,2018-06-27,Defending champs out
+2018,Group Stage,Serbia,0,1,Brazil,Spartak Stadium,Moscow,Russia,2018-06-27,Paulinho
+2018,Group Stage,Switzerland,2,2,Costa Rica,Nizhny Novgorod,Nizhny Novgorod,Russia,2018-06-27,
+2018,Group Stage,Japan,0,1,Poland,Volgograd Arena,Volgograd,Russia,2018-06-28,Japan through on yellow cards
+2018,Group Stage,Senegal,0,1,Colombia,Samara Arena,Samara,Russia,2018-06-28,Mina
+2018,Group Stage,Panama,1,1,Tunisia,Mordovia Arena,Saransk,Russia,2018-06-28,
+2018,Group Stage,England,0,1,Belgium,Kaliningrad Stadium,Kaliningrad,Russia,2018-06-28,Januzaj
+2018,Round of 16,France,4,3,Argentina,Kazan Arena,Kazan,Russia,2018-06-30,Mbappé double - Pavard screamer
+2018,Round of 16,Uruguay,2,1,Portugal,Fisht Olympic,Sochi,Russia,2018-06-30,Cavani brace
 2018,Round of 16,Spain,1,1,Russia,Luzhniki,Moscow,Russia,2018-07-01,Russia win 4-3 pens
+2018,Round of 16,Croatia,1,1,Denmark,Nizhny Novgorod,Nizhny Novgorod,Russia,2018-07-01,Croatia win 3-2 pens
 2018,Round of 16,Brazil,2,0,Mexico,Samara Arena,Samara,Russia,2018-07-02,Neymar + Firmino
+2018,Round of 16,Belgium,3,2,Japan,Rostov Arena,Rostov-on-Don,Russia,2018-07-02,Chadli 94'
+2018,Round of 16,Sweden,1,0,Switzerland,Saint Petersburg,St Petersburg,Russia,2018-07-03,Forsberg
+2018,Round of 16,Colombia,1,1,England,Spartak Stadium,Moscow,Russia,2018-07-03,England win 4-3 pens - Henderson miss
+2018,Quarter-final,Uruguay,0,2,France,Nizhny Novgorod,Nizhny Novgorod,Russia,2018-07-06,Varane + Griezmann
+2018,Quarter-final,Brazil,1,2,Belgium,Kazan Arena,Kazan,Russia,2018-07-06,De Bruyne assist + Chadli goal
+2018,Quarter-final,Sweden,0,2,England,Samara Arena,Samara,Russia,2018-07-07,Maguire + Dele Alli
 2018,Quarter-final,Russia,2,2,Croatia,Fisht Olympic,Sochi,Russia,2018-07-07,Croatia win 4-3 pens
-2018,Quarter-final,Belgium,2,1,Brazil,Kazan Arena,Kazan,Russia,2018-07-06,De Bruyne assist + Chadli goal
 2018,Semi-final,France,1,0,Belgium,Saint Petersburg,St Petersburg,Russia,2018-07-10,Umtiti header
 2018,Semi-final,Croatia,2,1,England,Luzhniki,Moscow,Russia,2018-07-11,AET - Mandzukic
 2018,3rd Place,Belgium,2,0,England,Saint Petersburg,St Petersburg,Russia,2018-07-14,
 2018,Final,France,4,2,Croatia,Luzhniki,Moscow,Russia,2018-07-15,Mbappé scores - youngest since Pelé
 2022,Group Stage,Qatar,0,2,Ecuador,Al Bayt Stadium,Al Khor,Qatar,2022-11-20,Opening match - Qatar humbled at home
-2022,Group Stage,Saudi Arabia,2,1,Argentina,Lusail Stadium,Lusail,Qatar,2022-11-22,Biggest WC upset 2022
+2022,Group Stage,England,6,2,Iran,Khalifa International,Al Rayyan,Qatar,2022-11-21,Bellingham + Saka brace
+2022,Group Stage,Senegal,0,2,Netherlands,Al Thumama Stadium,Doha,Qatar,2022-11-21,
+2022,Group Stage,USA,1,1,Wales,Ahmad Bin Ali Stadium,Al Rayyan,Qatar,2022-11-21,Bale pen equalizer
+2022,Group Stage,Argentina,1,2,Saudi Arabia,Lusail Stadium,Lusail,Qatar,2022-11-22,Biggest WC upset 2022
+2022,Group Stage,Denmark,0,0,Tunisia,Education City Stadium,Al Rayyan,Qatar,2022-11-22,
+2022,Group Stage,Mexico,0,0,Poland,Stadium 974,Doha,Qatar,2022-11-22,Messi pen missed by Ochoa
+2022,Group Stage,France,4,1,Australia,Al Janoub Stadium,Al Wakrah,Qatar,2022-11-22,Giroud brace
+2022,Group Stage,Morocco,0,0,Croatia,Al Bayt Stadium,Al Khor,Qatar,2022-11-23,
 2022,Group Stage,Germany,1,2,Japan,Khalifa International,Al Rayyan,Qatar,2022-11-23,
-2022,Group Stage,Spain,1,2,Japan,Khalifa International,Al Rayyan,Qatar,2022-12-01,
+2022,Group Stage,Spain,7,0,Costa Rica,Al Thumama Stadium,Doha,Qatar,2022-11-23,Ferran Torres brace
+2022,Group Stage,Belgium,1,0,Canada,Ahmad Bin Ali Stadium,Al Rayyan,Qatar,2022-11-23,Batshuayi
+2022,Group Stage,Switzerland,1,0,Cameroon,Al Janoub Stadium,Al Wakrah,Qatar,2022-11-24,Embolo vs home country
+2022,Group Stage,Uruguay,0,0,South Korea,Education City Stadium,Al Rayyan,Qatar,2022-11-24,
+2022,Group Stage,Portugal,3,2,Ghana,Stadium 974,Doha,Qatar,2022-11-24,Ronaldo pen - first goal in 4 WCs
+2022,Group Stage,Brazil,2,0,Serbia,Lusail Stadium,Lusail,Qatar,2022-11-24,Richarlison bicycle kick
+2022,Group Stage,Wales,0,2,Iran,Ahmad Bin Ali Stadium,Al Rayyan,Qatar,2022-11-25,Cheshmi + Rezaeian
+2022,Group Stage,Qatar,1,3,Senegal,Al Thumama Stadium,Doha,Qatar,2022-11-25,
+2022,Group Stage,Netherlands,1,1,Ecuador,Khalifa International,Al Rayyan,Qatar,2022-11-25,
+2022,Group Stage,England,0,0,USA,Al Bayt Stadium,Al Khor,Qatar,2022-11-25,
+2022,Group Stage,Tunisia,0,1,Australia,Al Janoub Stadium,Al Wakrah,Qatar,2022-11-26,Leckie
+2022,Group Stage,Poland,2,0,Saudi Arabia,Education City Stadium,Al Rayyan,Qatar,2022-11-26,Zielinski + Lewandowski
+2022,Group Stage,France,2,1,Denmark,Stadium 974,Doha,Qatar,2022-11-26,Mbappé brace
+2022,Group Stage,Argentina,2,0,Mexico,Lusail Stadium,Lusail,Qatar,2022-11-26,Messi + Enzo Fernández
+2022,Group Stage,Japan,0,1,Costa Rica,Ahmad Bin Ali Stadium,Al Rayyan,Qatar,2022-11-27,
+2022,Group Stage,Belgium,0,1,Morocco,Al Thumama Stadium,Doha,Qatar,2022-11-27,Sabiri FK
+2022,Group Stage,Croatia,4,1,Canada,Khalifa International,Al Rayyan,Qatar,2022-11-27,Kramarić brace
+2022,Group Stage,Spain,1,1,Germany,Al Bayt Stadium,Al Khor,Qatar,2022-11-27,Füllkrug equalizer
+2022,Group Stage,Cameroon,3,3,Serbia,Al Janoub Stadium,Al Wakrah,Qatar,2022-11-28,Aboubakar hat-trick
+2022,Group Stage,South Korea,2,3,Ghana,Education City Stadium,Al Rayyan,Qatar,2022-11-28,
+2022,Group Stage,Brazil,1,0,Switzerland,Stadium 974,Doha,Qatar,2022-11-28,Casemiro
+2022,Group Stage,Portugal,2,0,Uruguay,Lusail Stadium,Lusail,Qatar,2022-11-28,Bruno Fernandes brace
+2022,Group Stage,Ecuador,1,2,Senegal,Khalifa International,Al Rayyan,Qatar,2022-11-29,Dia + Dieng
+2022,Group Stage,Netherlands,2,0,Qatar,Al Bayt Stadium,Al Khor,Qatar,2022-11-29,
+2022,Group Stage,Iran,0,1,USA,Al Thumama Stadium,Doha,Qatar,2022-11-29,Pulisic
+2022,Group Stage,Wales,0,3,England,Ahmad Bin Ali Stadium,Al Rayyan,Qatar,2022-11-29,Rashford + Foden
+2022,Group Stage,Tunisia,1,0,France,Education City Stadium,Al Rayyan,Qatar,2022-11-30,Khazri - France rotate
+2022,Group Stage,Australia,1,0,Denmark,Al Janoub Stadium,Al Wakrah,Qatar,2022-11-30,
+2022,Group Stage,Poland,0,2,Argentina,Stadium 974,Doha,Qatar,2022-11-30,MacAllister + Álvarez
+2022,Group Stage,Saudi Arabia,1,2,Mexico,Lusail Stadium,Lusail,Qatar,2022-11-30,Mexico out on GD
+2022,Group Stage,Croatia,0,0,Belgium,Ahmad Bin Ali Stadium,Al Rayyan,Qatar,2022-12-01,Belgium eliminated
+2022,Group Stage,Canada,1,2,Morocco,Al Thumama Stadium,Doha,Qatar,2022-12-01,
+2022,Group Stage,Japan,2,1,Spain,Khalifa International,Al Rayyan,Qatar,2022-12-01,
 2022,Group Stage,Germany,4,2,Costa Rica,Al Bayt Stadium,Al Khor,Qatar,2022-12-01,Germany out despite winning
-2022,Round of 16,Morocco,0,0,Spain,Education City Stadium,Al Rayyan,Qatar,2022-12-06,Morocco win 3-0 pens
-2022,Round of 16,France,3,1,Poland,Al Thumama Stadium,Doha,Qatar,2022-12-04,Mbappé double
+2022,Group Stage,South Korea,2,1,Portugal,Education City Stadium,Al Rayyan,Qatar,2022-12-02,Son + Hwang - Ronaldo benched
+2022,Group Stage,Ghana,0,2,Uruguay,Al Janoub Stadium,Al Wakrah,Qatar,2022-12-02,Uruguay out
+2022,Group Stage,Cameroon,1,0,Brazil,Lusail Stadium,Lusail,Qatar,2022-12-02,Aboubakar - Brazil rotate
+2022,Group Stage,Serbia,2,3,Switzerland,Stadium 974,Doha,Qatar,2022-12-02,Shaqiri + Embolo
 2022,Round of 16,Netherlands,3,1,USA,Khalifa International,Al Rayyan,Qatar,2022-12-03,
+2022,Round of 16,Argentina,2,1,Australia,Ahmad Bin Ali Stadium,Al Rayyan,Qatar,2022-12-03,Messi + Álvarez
+2022,Round of 16,France,3,1,Poland,Al Thumama Stadium,Doha,Qatar,2022-12-04,Mbappé double
+2022,Round of 16,England,3,0,Senegal,Al Bayt Stadium,Al Khor,Qatar,2022-12-04,Henderson + Saka + Rashford
+2022,Round of 16,Japan,1,1,Croatia,Al Janoub Stadium,Al Wakrah,Qatar,2022-12-05,Croatia win 3-1 pens
+2022,Round of 16,Brazil,4,1,South Korea,Stadium 974,Doha,Qatar,2022-12-05,Vinicius + Neymar
+2022,Round of 16,Morocco,0,0,Spain,Education City Stadium,Al Rayyan,Qatar,2022-12-06,Morocco win 3-0 pens
+2022,Round of 16,Portugal,6,1,Switzerland,Lusail Stadium,Lusail,Qatar,2022-12-06,Ramos hat-trick (Ronaldo benched)
+2022,Quarter-final,Croatia,1,1,Brazil,Education City Stadium,Al Rayyan,Qatar,2022-12-09,Croatia win 4-2 pens - Livakovic
+2022,Quarter-final,Netherlands,2,2,Argentina,Lusail Stadium,Lusail,Qatar,2022-12-09,Argentina win 4-3 pens - Weghorst
 2022,Quarter-final,Morocco,1,0,Portugal,Al Thumama Stadium,Doha,Qatar,2022-12-10,En-Nesyri - historic
 2022,Quarter-final,France,2,1,England,Al Bayt Stadium,Al Khor,Qatar,2022-12-10,Kane pen miss
 2022,Semi-final,Argentina,3,0,Croatia,Lusail Stadium,Lusail,Qatar,2022-12-13,Messi pen + Álvarez 2
