@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Installer Java 23
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "23"
+          cache: maven
+
+      - name: Compiler, tester et construire le JAR
+        run: mvn -B package
+
+      - name: Publier le JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: DataForge
+          path: target/DataForge-jar-with-dependencies.jar

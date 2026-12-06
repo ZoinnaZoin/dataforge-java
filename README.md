@@ -32,7 +32,7 @@ Le dossier `documents/` contient le dossier de conception et le diagramme UML.
 
 ## Stack
 
-Java 23, Maven, Gson, JUnit 5, Mockito. Pipeline CI GitLab (build, lint, tests, packaging, déploiement).
+Java 23, Maven, Gson, JUnit 5, Mockito. Intégration continue avec GitHub Actions (compilation, tests, construction du JAR).
 
 ## Lancer le projet
 
